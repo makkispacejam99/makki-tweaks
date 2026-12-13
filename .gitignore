@@ -8,6 +8,7 @@ build-dir/
 *.flatpak
 *.zip
 *.tar.gz
+releases/
 *.bak
 *~
 *.swp
