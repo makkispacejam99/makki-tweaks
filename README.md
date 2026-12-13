@@ -45,30 +45,6 @@ corre en segundo plano. La app muestra el progreso en pantalla.
 
 ## Instalación
 
-### Flatpak (un solo archivo, sin Flathub)
-
-Descarga `makki-tweaks.flatpak` desde las releases de este repo y instala:
-
-```bash
-flatpak install --user -y ./makki-tweaks.flatpak
-```
-
-Crea el icono en el menú. Para desinstalar:
-
-```bash
-flatpak uninstall --user dev.makki.tweaks
-```
-
-Para crear ese archivo desde el código fuente:
-
-```bash
-flatpak-builder --user --install --force-clean build-dir dev.makki.tweaks.yml
-flatpak-builder --repo=repo build-dir dev.makki.tweaks.yml
-flatpak build-bundle repo makki-tweaks.flatpak dev.makki.tweaks
-```
-
-### Script (zip, sin Flatpak)
-
 ```bash
 
 git clone https://github.com/makkispacejam99/makki-tweaks.git
@@ -95,27 +71,6 @@ No pide contraseña. Instala solo para tu usuario en
 2. Elige una sección en el menú lateral.
 3. Marca lo que quieres hacer con las casillas.
 4. Confirma. La app muestra el progreso en un modal.
-
-## Desarrollo
-
-Abre la carpeta del proyecto en VSCodium.
-
-```
-makki-tweaks/
-├── makki-tweaks.py          # punto de entrada
-├── install.sh               # instalador simple
-├── dev.makki.tweaks.yml     # manifiesto Flatpak
-├── dev.makki.tweaks.desktop
-├── assets/icons/            # icono de la app
-└── src/
-    ├── controller/          # elige GTK4 o GTK3
-    ├── view4/               # interfaz GTK4/Adwaita + i18n
-    ├── view/                # interfaz GTK3 clásica
-    └── model/               # lógica: limpieza, barrido, apps, compresor
-```
-
-Arquitectura MVC estricta. Sin comentarios en el código. Sin datos de prueba
-en producción.
 
 ## Apoyo
 
