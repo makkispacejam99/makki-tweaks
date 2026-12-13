@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Makki Tweaks
+Name[en]=Makki Tweaks
+GenericName=Ajustes de limpieza
+GenericName[en]=Cleaning tweaks
+Comment=Utilidades de limpieza y orden para makkiDev
+Comment[en]=Cleanup and organizing utilities for makkiDev
+Exec=makki-tweaks
+Icon=makki-tweaks
+Terminal=false
+Categories=Utility;
+Keywords=limpieza;limpiar;desinstalar;comprimir;tipografias;ajustes;
+Keywords[en]=cleanup;clean;uninstall;compress;fonts;tweaks;
+StartupNotify=true
+StartupWMClass=makki-tweaks

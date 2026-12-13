@@ -1,0 +1,35 @@
+app-id: dev.makki.tweaks
+runtime: org.gnome.Platform
+runtime-version: '46'
+sdk: org.gnome.Sdk
+command: makki-tweaks
+rename-desktop-file: dev.makki.tweaks.desktop
+rename-icon: makki-tweaks
+finish-args:
+  - --share=ipc
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --device=dri
+  - --share=network
+  - --filesystem=home
+  - --filesystem=xdg-pictures
+  - --filesystem=xdg-videos
+  - --filesystem=xdg-music
+  - --filesystem=xdg-download
+  - --filesystem=xdg-documents
+  - --talk-name=org.freedesktop.Flatpak
+  - --talk-name=org.freedesktop.portal.FileChooser
+  - --talk-name=org.freedesktop.portal.OpenURI
+modules:
+  - name: makki-tweaks
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 makki-tweaks.py /app/bin/makki-tweaks
+      - install -Dm644 src/view4/locales/en.json /app/share/makki-tweaks/src/view4/locales/en.json
+      - cp -a src /app/share/makki-tweaks/
+      - install -Dm644 dev.makki.tweaks.desktop /app/share/applications/dev.makki.tweaks.desktop
+      - install -Dm644 assets/icons/hicolor/256x256/apps/makki-tweaks.png /app/share/icons/hicolor/256x256/apps/makki-tweaks.png
+      - install -Dm644 assets/icons/hicolor/48x48/apps/makki-tweaks.png /app/share/icons/hicolor/48x48/apps/makki-tweaks.png
+    sources:
+      - type: dir
+        path: .
